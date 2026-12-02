@@ -1,149 +1,1101 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0F2A2E">
-<title>مكتبي - تسيير المهن الحرة</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230B7A75'/%3E%3Cpath d='M12 21l6 6 11-12' fill='none' stroke='%23D9A441' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#0F2A2E;--teal:#0B7A75;--gold:#D9A441;--mint:#EAF4F1;--line:#D3E1DD;--mut:#587073;--red:#B3261E}
-*{box-sizing:border-box}
-body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--mint);color:var(--ink);padding-bottom:90px;font-size:17px}
-header{background:var(--ink);color:#fff;padding:18px 18px 20px;padding-top:calc(18px + env(safe-area-inset-top))}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-h1{margin:0;font-size:24px;font-weight:800}
-.seg{display:flex;gap:6px;margin-inline-start:auto}
-.seg button{font:inherit;font-size:14px;padding:6px 14px;border-radius:99px;border:1px solid #4d7a78;background:none;color:#fff}
-.seg button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.warn{font-size:13px;color:#BFD3D0;margin:0 0 14px}
-.stats{display:flex;gap:28px}
-.stats b{display:block;font-size:34px;line-height:1.1;color:var(--gold);font-weight:800}
-.stats span{font-size:14px;color:#BFD3D0}
-main{padding:16px 18px}
-.item{padding:14px 0;border-bottom:1px solid var(--line)}
-.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px}
-input,select{width:100%;font:inherit;padding:12px;border:1px solid #b9cdc8;border-radius:10px;margin-bottom:10px;background:#fff;color:var(--ink)}
-.btn{font:inherit;font-size:15px;font-weight:700;background:var(--teal);color:#fff;border:1px solid var(--teal);border-radius:10px;padding:9px 14px;text-decoration:none;display:inline-block;cursor:pointer}
-.btn.g{background:#fff;color:var(--teal)}
-.btn.r{background:#fff;color:var(--red);border-color:var(--red)}
-.add{width:100%;margin-bottom:14px;padding:12px}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.mut{color:var(--mut);font-size:15px}
-.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:#D7EEE9;color:var(--teal);margin-inline-start:8px}
-.tag.no{background:#F8E1DE;color:var(--red)}
-.kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--teal)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:15px 2px;border:0;border-top:3px solid transparent;background:none;color:var(--mut)}
-nav button.on{color:var(--teal);border-top-color:var(--teal)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دفتري الرقمي | المنظومة الذكية الموحدة</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #10192d;
+      --surface-2: #17233d;
+      --border: #263656;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #2563eb;
+      --blue-glow: rgba(37, 99, 235, 0.35);
+      --gold: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --purple: #7c3aed;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #132242 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Top Bar */
+    .top-bar {
+      background: rgba(16, 25, 45, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-text { color: var(--muted); font-size: 0.84rem; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .pill-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .pill-red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .pill-gold { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .pill-purple { background: rgba(124, 58, 237, 0.18); color: #ddd6fe; border: 1px solid rgba(124, 58, 237, 0.45); }
+    .pill-blue { background: rgba(37, 99, 235, 0.18); color: #93c5fd; border: 1px solid rgba(37, 99, 235, 0.45); }
+
+    /* Form Controls & Buttons */
+    input, select {
+      width: 100%;
+      background: #09101e;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--blue); }
+
+    button {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button:hover { filter: brightness(1.06); }
+    button:active { transform: scale(0.98); }
+
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-green { background: var(--green); color: #052e23; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 620px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Realistic Dual-Sided Smart Card */
+    .id-card {
+      border-radius: 20px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #1e40af 0%, #0f172a 52%, #312e81 100%);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      box-shadow: 0 16px 36px var(--blue-glow);
+    }
+    .id-card.frozen {
+      background: linear-gradient(125deg, #7f1d1d 0%, #1c1917 65%, #450a0a 100%);
+      border-color: rgba(248, 113, 113, 0.65);
+      box-shadow: 0 16px 36px rgba(239, 68, 68, 0.25);
+    }
+    .id-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .id-card-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .emv-chip {
+      width: 48px;
+      height: 34px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #fcd34d, #d97706);
+      border: 1px solid rgba(255,255,255,0.35);
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .id-number {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fde68a;
+    }
+    .qr-box {
+      background: #fff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      margin: 10px 0 14px;
+      font-family: monospace;
+      font-weight: 800;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    .tab.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    /* Official Administrative Document Sheet */
+    .doc-sheet {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border-right: 5px solid #1d4ed8;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    }
+    .doc-sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .doc-sheet-country {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      text-transform: uppercase;
+    }
+    .doc-sheet-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+    .doc-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      font-size: 0.82rem;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 520px) {
+      .doc-sheet-grid { grid-template-columns: 1fr; }
+    }
+    .doc-sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.76rem;
+      color: #1e40af;
+      font-weight: 700;
+    }
+
+    /* Stat Box */
+    .stat-card {
+      background: #0b1324;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    /* Log Rows */
+    .log-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.83rem;
+    }
+    .log-row:last-child { border-bottom: none; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+      overflow-y: auto;
+    }
+    .modal-card {
+      background: #fff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 580px;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.55);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printTarget, #printTarget * { visibility: visible; }
+      #printTarget {
+        position: fixed;
+        inset: 0;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 20px;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="top">
-    <svg width="40" height="40" viewBox="0 0 40 40" aria-label="شعار مكتبي"><rect width="40" height="40" rx="10" fill="#0B7A75"/><rect x="9" y="11" width="22" height="20" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M9 17h22" stroke="#fff" stroke-width="2.5"/><path d="M15 25l4 4 7-8" fill="none" stroke="#D9A441" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h1>مكتبي</h1>
-    <div class="seg"><button data-m="d" onclick="setM('d')">طبيب</button><button data-m="l" onclick="setM('l')">محامٍ</button></div>
-  </div>
-  <p class="warn">نموذج تجريبي: البيانات تُحفظ في هذا الهاتف فقط. لا تُدخل معلومات حقيقية.</p>
-  <div class="stats">
-    <div><b id="n">0</b><span id="nl">مواعيد اليوم</span></div>
-    <div><b id="d">0</b><span>مبالغ غير مدفوعة</span></div>
-  </div>
-</header>
-<main></main>
-<nav></nav>
-<script>
-let ST={mode:'d',d:{p:[],a:[],i:[],c:[]},l:{p:[],a:[],i:[],c:[]}},tab='a',show=false;
-try{const x=JSON.parse(localStorage.getItem('maktabi'));if(x&&x.d&&x.l)ST=x}catch(x){}
-let S=ST[ST.mode];
-const $=s=>document.querySelector(s);
-const save=()=>{try{localStorage.setItem('maktabi',JSON.stringify(ST))}catch(x){}};
-const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const dd=n=>new Date(Date.now()+n*864e5-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const today=()=>dd(0);
-const e=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const find=i=>S.p.find(x=>x.id==i)||{name:'غير معروف',phone:''};
-const ph=n=>{n=String(n).replace(/\D/g,'');return n.startsWith('0')?'213'+n.slice(1):n};
-const f=n=>n.toLocaleString('en')+' دج';
-const T=()=>ST.mode=='l'?{a:'الجلسات',c:'القضايا',p:'الموكلون',i:'الأتعاب',s:'الإحصائيات',one:'موكل',na:'جلسة جديدة',np:'موكل جديد',ni:'أتعاب جديدة',ph:'ملاحظة (مثلاً: مرافعة أو تأجيل)',tl:'جلسات اليوم'}:{a:'المواعيد',p:'المرضى',i:'الفواتير',s:'الإحصائيات',one:'مريض',na:'موعد جديد',np:'مريض جديد',ni:'فاتورة جديدة',ph:'ملاحظة (مثلاً: حشو أو استشارة)',tl:'مواعيد اليوم'};
-const msg=a=>ST.mode=='l'?`السلام عليكم ${find(a.pid).name}، نذكّركم بجلسة قضيتكم (${a.note}) يوم ${a.date} على الساعة ${a.time}. شكراً.`:`السلام عليكم ${find(a.pid).name}، نذكّركم بموعدكم يوم ${a.date} على الساعة ${a.time}. شكراً.`;
-const opts=()=>S.p.map(p=>`<option value="${p.id}">${e(p.name)}</option>`).join('');
-const add=l=>`<button class="btn add" onclick="show=!show;render()">${show?'إغلاق':'+ '+l}</button>`;
-const none=t=>`<p class="mut">${t}</p><button class="btn g" onclick="demo()">تحميل بيانات تجريبية</button>`;
-const need=()=>`<p class="mut">أضف ${T().one} أولاً من تبويب ${T().p}.</p>`;
 
-function vA(){
-  const l=ST.mode=='l',tx=T();
-  const sel=l?S.c.map(c=>`<option value="${c.id}">${e(c.title)} - ${e(find(c.pid).name)}</option>`).join(''):opts();
-  const ok=l?S.c.length:S.p.length;
-  const fm=show?(ok?`<div class="panel"><select id="f1">${sel}</select><input id="f2" type="date" value="${today()}"><input id="f3" type="time" value="09:00"><input id="f4" placeholder="${tx.ph}"><button class="btn" onclick="addA()">حفظ</button></div>`:(l?'<p class="mut">أضف قضية أولاً من تبويب القضايا.</p>':need())):'';
-  const L=[...S.a].sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time)).map(a=>{
-    const p=find(a.pid);
-    return `<div class="item"><b>${e(p.name)}</b><span class="tag ${a.done?'':'no'}">${a.done?'تم':'قادم'}</span>
-    <div class="mut">${e(a.date)} الساعة ${e(a.time)} - ${e(a.note)}</div>
-    <div class="acts">${p.phone?`<a class="btn g" target="_blank" href="https://wa.me/${ph(p.phone)}?text=${encodeURIComponent(msg(a))}">تذكير واتساب</a><a class="btn g" href="sms:${e(p.phone)}?body=${encodeURIComponent(msg(a))}">رسالة SMS</a>`:''}
-    <button class="btn g" onclick="tg('a','${a.id}','done')">${a.done?'إعادة فتح':'تم'}</button>
-    <button class="btn r" onclick="rm('a','${a.id}')">حذف</button></div></div>`}).join('');
-  return add(tx.na)+fm+(L||none('لا شيء هنا بعد. أضف أول عنصر.'));
-}
-function vC(){
-  const fm=show?(S.p.length?`<div class="panel"><select id="f1">${opts()}</select><input id="f2" placeholder="عنوان القضية (مثلاً: نزاع تجاري)"><input id="f3" placeholder="المحكمة"><button class="btn" onclick="addC()">حفظ القضية</button></div>`:need()):'';
-  const L=S.c.map(c=>`<div class="item"><b>${e(c.title)}</b><div class="mut">${e(find(c.pid).name)} - ${e(c.court)}</div><div class="acts"><button class="btn r" onclick="rm('c','${c.id}')">حذف</button></div></div>`).join('');
-  return add('قضية جديدة')+fm+(L||none('لا توجد قضايا. أضف أول قضية.'));
-}
-function vP(){
-  const fm=show?`<div class="panel"><input id="f1" placeholder="الاسم الكامل"><input id="f2" type="tel" placeholder="رقم الهاتف (مثلاً 0555123456)"><button class="btn" onclick="addP()">حفظ</button></div>`:'';
-  const L=S.p.map(p=>`<div class="item"><b>${e(p.name)}</b><div class="mut">${e(p.phone)||'بدون رقم'}</div><div class="acts"><button class="btn r" onclick="rm('p','${p.id}')">حذف</button></div></div>`).join('');
-  return add(T().np)+fm+(L||none('القائمة فارغة. أضف أول اسم.'));
-}
-function vI(){
-  const fm=show?(S.p.length?`<div class="panel"><select id="f1">${opts()}</select><input id="f2" type="number" inputmode="numeric" placeholder="المبلغ بالدينار"><button class="btn" onclick="addI()">حفظ</button></div>`:need()):'';
-  const L=[...S.i].reverse().map(v=>`<div class="item"><b>${e(find(v.pid).name)}</b><span class="tag ${v.paid?'':'no'}">${v.paid?'مدفوعة':'غير مدفوعة'}</span>
-    <div class="mut">${f(v.amount)} - ${e(v.date)}</div>
-    <div class="acts"><button class="btn g" onclick="tg('i','${v.id}','paid')">${v.paid?'إلغاء الدفع':'تم الدفع'}</button><button class="btn r" onclick="rm('i','${v.id}')">حذف</button></div></div>`).join('');
-  return add(T().ni)+fm+(L||none('لا توجد عناصر. أضف أول واحد.'));
-}
-function vS(){
-  const t=today(),tx=T(),up=S.a.filter(a=>!a.done&&a.date>=t).length,dn=S.a.filter(a=>a.done).length;
-  const pd=S.i.filter(v=>v.paid).reduce((s,v)=>s+v.amount,0),un=S.i.filter(v=>!v.paid).reduce((s,v)=>s+v.amount,0),r=pd+un?Math.round(pd/(pd+un)*100):0;
-  return `<div class="panel"><div class="kv"><span>${tx.p}</span><b>${S.p.length}</b></div><div class="kv"><span>${tx.a} القادمة</span><b>${up}</b></div><div class="kv"><span>${tx.a} المنجزة</span><b>${dn}</b></div><div class="kv"><span>المحصّل</span><b>${f(pd)}</b></div><div class="kv"><span>غير مدفوع</span><b>${f(un)}</b></div><p class="mut">نسبة التحصيل ${r}%</p><div class="bar"><i style="width:${r}%"></i></div></div>
-  <div class="acts"><button class="btn g" onclick="demo()">تحميل بيانات تجريبية</button><button class="btn r" onclick="wipe()">مسح البيانات</button></div>`;
-}
-function render(){
-  const t=today(),tx=T();
-  $('#n').textContent=S.a.filter(a=>a.date==t&&!a.done).length;
-  $('#nl').textContent=tx.tl;
-  $('#d').textContent=f(S.i.filter(v=>!v.paid).reduce((s,v)=>s+v.amount,0));
-  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m==ST.mode));
-  const ks=ST.mode=='l'?['a','c','p','i','s']:['a','p','i','s'];
-  $('nav').innerHTML=ks.map(k=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${tx[k]}</button>`).join('');
-  $('main').innerHTML=({a:vA,c:vC,p:vP,i:vI,s:vS})[tab]();
-}
-const go=t=>{tab=t;show=false;render()};
-const done=()=>{show=false;save();render()};
-function setM(m){ST.mode=m;S=ST[m];tab='a';show=false;save();render()}
-function addA(){const v=$('#f1').value;if(!v)return;const l=ST.mode=='l',c=l?S.c.find(x=>x.id==v):null;S.a.push({id:id(),pid:l?c.pid:v,date:$('#f2').value||today(),time:$('#f3').value||'09:00',note:(c?c.title+' ':'')+$('#f4').value.trim(),done:false});done()}
-function addC(){const pid=$('#f1').value,title=$('#f2').value.trim();if(!pid||!title)return alert('اكتب عنوان القضية');S.c.push({id:id(),pid,title,court:$('#f3').value.trim()});done()}
-function addP(){const name=$('#f1').value.trim();if(!name)return alert('اكتب الاسم');S.p.push({id:id(),name,phone:$('#f2').value.trim()});done()}
-function addI(){const pid=$('#f1').value,amount=+$('#f2').value;if(!pid||!(amount>0))return alert('اكتب المبلغ');S.i.push({id:id(),pid,amount,paid:false,date:today()});done()}
-function tg(k,i,fl){const o=S[k].find(x=>x.id==i);if(o){o[fl]=!o[fl];save();render()}}
-function rm(k,i){if(confirm('هل تريد الحذف؟')){S[k]=S[k].filter(x=>x.id!=i);save();render()}}
-function wipe(){if(confirm('مسح كل بيانات هذا الوضع؟')){S.p=[];S.a=[];S.i=[];S.c=[];save();render()}}
-function demo(){
-  const l=ST.mode=='l';
-  const P=l?['شركة النور للمقاولات','محمد بوزيد','ليلى حمداني','عبد الرحمان سعيدي']:['أمينة بن علي','كريم عمراني','سعاد مرابط','ياسين قاسمي'];
-  S.p=P.map((name,k)=>({id:'p'+k,name,phone:'055500000'+k}));
-  S.c=l?[['نزاع تجاري','محكمة باتنة'],['فسخ عقد إيجار','المحكمة الإدارية'],['قضية عمالية','محكمة بريكة'],['تحصيل ديون','محكمة باتنة']].map((x,k)=>({id:'c'+k,pid:'p'+k,title:x[0],court:x[1]})):[];
-  const N=l?['مرافعة','تحقيق','صلح','النطق بالحكم']:['حشو','تنظيف','استشارة','تقويم'];
-  S.a=N.map((n,k)=>({id:'a'+k,pid:'p'+k,date:dd(k),time:['09:00','10:30','13:00','15:30'][k],note:(l?S.c[k].title+' ':'')+n,done:false}));
-  S.i=[[15000,1],[8000,0],[22000,1],[5000,0]].map((x,k)=>({id:'i'+k,pid:'p'+k,amount:x[0],paid:!!x[1],date:dd(-k)}));
-  tab='a';show=false;save();render();
-}
-render();
+<div class="container">
+
+  <!-- ========================================================= -->
+  <!-- شاشة الدخول وفصل الواجهات الثلاث                        -->
+  <!-- ========================================================= -->
+  <div id="loginView">
+    <div class="top-bar">
+      <div>
+        <div class="brand">🪪 دفتري الرقمي</div>
+        <div class="sub-text">بطاقة ذكية واحدة للمواطن • فرز حسب كود المصلحة • بوابة تحقق ربحية للشركات</div>
+      </div>
+      <span class="pill pill-gold">النسخة الختامية</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="panel">
+        <div class="panel-title"><span>👤 فضاء المواطن</span><span class="pill pill-blue">PIN: 1234</span></div>
+        <p class="sub-text" style="margin-bottom:10px;">البطاقة بواجهتين، الوثائق الإدارية، التجميد الأمني، والمشاركة المؤقتة.</p>
+        <input type="password" id="pinCitizen" value="1234" placeholder="الرمز السري" />
+        <button class="btn-blue" style="width:100%;" onclick="enterCitizen()">دخول المواطن</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>🏛️ فضاء الموظف</span><span class="pill pill-gold">PIN: 0000</span></div>
+        <p class="sub-text" style="margin-bottom:10px;">تمرير البطاقة، إدخال كود الجهة، عرض وثائق المصلحة، والطباعة للأرشيف.</p>
+        <input type="password" id="pinStaff" value="0000" placeholder="الرمز السري" />
+        <button class="btn-gold" style="width:100%;" onclick="enterStaff()">دخول الموظف</button>
+      </div>
+
+      <div class="panel" style="border-color: rgba(124, 58, 237, 0.55);">
+        <div class="panel-title"><span>💼 الشركات (B2B)</span><span class="pill pill-purple">ربحي 100%</span></div>
+        <p class="sub-text" style="margin-bottom:10px;">تحقق تجاري فوري بالرصيد والباقات مع إصدار تقارير مفصلة للشركة.</p>
+        <input type="password" id="pinCorp" value="8888" placeholder="رمز الشركة" />
+        <button class="btn-purple" style="width:100%;" onclick="enterCorp()">دخول الشركات</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>🧭 مفاتيح الاختبار السريع</span></div>
+      <div class="sub-text" style="line-height:1.9;">
+        • <strong>بطاقة المواطن الموحدة:</strong> <code>G-74129</code><br>
+        • <strong>أكواد المصالح الإدارية:</strong> <code>UNIV-05</code> (الجامعة) • <code>CIV-05</code> (الحالة المدنية) • <code>ADM-05</code> (مصلحة إدارية)
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 1. واجهة المواطن                                          -->
+  <!-- ========================================================= -->
+  <div id="citizenView" class="hidden">
+    <div class="top-bar">
+      <div>
+        <div class="brand">👤 فضاء المواطن</div>
+        <div class="sub-text">دهانة أسامة • المعرّف الموحد: <code>G-74129</code></div>
+      </div>
+      <button class="btn-red" onclick="goHome()">خروج</button>
+    </div>
+
+    <!-- البطاقة الذكية بواجهتين -->
+    <div class="panel">
+      <div id="citizenCard" class="id-card">
+        <!-- الواجهة الأمامية -->
+        <div id="cardFrontSide">
+          <div class="id-card-top">
+            <div>
+              <div style="font-size:0.74rem; color:#bfdbfe; font-weight:700;">الجمهورية الجزائرية • منظومة دفتري الرقمي</div>
+              <div style="font-size:1rem; font-weight:900;">بطاقة الهوية والوثائق الموحدة</div>
+            </div>
+            <span id="cardStatePill" class="pill pill-green">● سارية المفعول</span>
+          </div>
+
+          <div class="id-card-body">
+            <div>
+              <div class="emv-chip"></div>
+              <div style="font-size:1.18rem; font-weight:900;">دهانة أسامة</div>
+              <div style="font-size:0.84rem; color:#cbd5e1;">باتنة • تقني سامي ألياف بصرية • ماستر 2 قانون أعمال</div>
+              <div style="margin-top:10px;">
+                <div style="font-size:0.7rem; color:#93c5fd;">رقم البطاقة الموحدة</div>
+                <div class="id-number">G-74129</div>
+              </div>
+            </div>
+            <button class="btn-ghost" onclick="flipSmartCard()">🔄 قلب للواجهة الخلفية</button>
+          </div>
+        </div>
+
+        <!-- الواجهة الخلفية -->
+        <div id="cardBackSide" class="hidden">
+          <div class="id-card-top">
+            <div style="font-weight:800; font-size:0.95rem;">الواجهة الخلفية • شريحة التحقق والخصوصية (NFC / QR)</div>
+            <button class="btn-ghost" onclick="flipSmartCard()">🔄 الواجهة الأمامية</button>
+          </div>
+
+          <div class="qr-box">
+            <div>▦ QR-SEC-KEY: G-74129-DZ ▦</div>
+            <div style="font-size:0.75rem; font-weight:600; color:#334155; margin-top:4px;">
+              بطاقة واحدة فقط — يتم فرز وثائقك تلقائياً حسب كود المصلحة أو صلاحية التحقق.
+            </div>
+          </div>
+
+          <div class="row" style="justify-content:space-between; font-size:0.78rem; color:#e2e8f0;">
+            <span>حماية المعطيات: مفعّلة</span>
+            <span>تجميد فوري متاح عند الضرورة</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <button id="freezeBtn" class="btn-ghost" style="flex:1;" onclick="toggleFreeze()">❄️ تجميد البطاقة مؤقتاً</button>
+        <button class="btn-blue" style="flex:1;" onclick="createTempShare()">🔗 مشاركة مؤقتة لمرة واحدة</button>
+      </div>
+      <div id="tempShareBox" class="hidden doc-sheet" style="margin-top:12px; border-right-color:#10b981;"></div>
+    </div>
+
+    <!-- التبويبات -->
+    <div class="tabs">
+      <button class="tab active" onclick="openCitizenTab('tabDocs', this)">📄 الوثائق الإدارية</button>
+      <button class="tab" onclick="openCitizenTab('tabAdd', this)">➕ إضافة وثيقة</button>
+      <button class="tab" onclick="openCitizenTab('tabGov', this)">🌐 روابط رسمية</button>
+      <button class="tab" onclick="openCitizenTab('tabHistory', this)">📜 سجل التحقق</button>
+    </div>
+
+    <!-- تبويب الوثائق الإدارية -->
+    <div id="tabDocs" class="panel">
+      <div class="panel-title">
+        <span>📄 ملف الوثائق الإدارية المعتمدة</span>
+        <select id="docCategoryFilter" style="width:auto; margin:0; padding:6px 10px;" onchange="renderDocs()">
+          <option value="الكل">كل الوثائق</option>
+          <option value="جامعية">وثائق جامعية</option>
+          <option value="شخصية">وثائق حالة مدنية وإقامة</option>
+          <option value="إدارية">وثائق إدارية ومهنية</option>
+        </select>
+      </div>
+      <div id="citizenDocsContainer"></div>
+    </div>
+
+    <!-- تبويب إضافة وثيقة -->
+    <div id="tabAdd" class="panel hidden">
+      <div class="panel-title"><span>➕ إضافة وثيقة إدارية جديدة</span></div>
+      <input type="text" id="inpDocTitle" placeholder="اسم الوثيقة (مثلاً: شهادة إقامة إلكترونية)" />
+      <select id="inpDocCat">
+        <option value="جامعية">جامعية (كود الجامعة UNIV-05)</option>
+        <option value="شخصية">شخصية / حالة مدنية (كود البلدية CIV-05)</option>
+        <option value="إدارية">إدارية ومهنية (كود الإدارة ADM-05)</option>
+      </select>
+      <input type="text" id="inpDocIssuer" placeholder="الجهة المصدرة للوثيقة" />
+      <button class="btn-green" style="width:100%;" onclick="addCitizenDoc()">حفظ في البطاقة الموحدة</button>
+    </div>
+
+    <!-- تبويب الروابط الرسمية -->
+    <div id="tabGov" class="panel hidden">
+      <div class="panel-title"><span>🌐 بوابات استخراج الوثائق الرسمية</span></div>
+      <div class="doc-sheet">
+        <div class="doc-sheet-top">
+          <div>
+            <div class="doc-sheet-country">منصة رسمية • الحالة المدنية</div>
+            <div class="doc-sheet-title">استخراج شهادة الميلاد والإقامة الرقمية</div>
+          </div>
+          <span class="pill pill-blue">متاحة</span>
+        </div>
+        <div class="sub-text" style="color:#334155;">ربط مباشر لاسترجاع وثائق الحالة المدنية وإضافتها إلى البطاقة الموحدة.</div>
+      </div>
+      <div class="doc-sheet">
+        <div class="doc-sheet-top">
+          <div>
+            <div class="doc-sheet-country">منصة رسمية • التعليم العالي</div>
+            <div class="doc-sheet-title">شهادات التسجيل وكشوف النقاط الجامعية</div>
+          </div>
+          <span class="pill pill-blue">متاحة</span>
+        </div>
+        <div class="sub-text" style="color:#334155;">توثيق المسار الدراسي والجامعي مباشرة ضمن المحفظة الرقمية.</div>
+      </div>
+    </div>
+
+    <!-- تبويب السجل -->
+    <div id="tabHistory" class="panel hidden">
+      <div class="panel-title"><span>📜 سجل الاطلاع والتحقق</span></div>
+      <div id="citizenHistoryList"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. واجهة الموظف الإداري (كاملة وواضحة)                 -->
+  <!-- ========================================================= -->
+  <div id="staffView" class="hidden">
+    <div class="top-bar">
+      <div>
+        <div class="brand">🏛️ فضاء الموظف الإداري</div>
+        <div class="sub-text">قراءة البطاقة الموحدة • الفرز بكود المصلحة • الطباعة للأرشيف</div>
+      </div>
+      <button class="btn-red" onclick="goHome()">خروج</button>
+    </div>
+
+    <!-- لوحة تحكم الموظف -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>🛡️ بوابة التحقق الإداري حسب كود الجهة</span>
+        <span id="staffCardStatusPill" class="pill pill-green">حالة البطاقة: سارية</span>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label class="sub-text">معرّف بطاقة المواطن الموحدة:</label>
+          <input type="text" id="staffCardNo" value="G-74129" placeholder="G-74129" />
+        </div>
+        <div>
+          <label class="sub-text">كود المصلحة / الجهة المختصة:</label>
+          <input type="text" id="staffCodeInput" value="UNIV-05" placeholder="مثال: UNIV-05" />
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:12px;">
+        <span class="sub-text">اختيار سريع للكود:</span>
+        <button class="btn-ghost" style="padding:6px 10px; font-size:0.8rem;" onclick="pickStaffCode('UNIV-05')">🎓 الجامعة (UNIV-05)</button>
+        <button class="btn-ghost" style="padding:6px 10px; font-size:0.8rem;" onclick="pickStaffCode('CIV-05')">🪪 البلدية (CIV-05)</button>
+        <button class="btn-ghost" style="padding:6px 10px; font-size:0.8rem;" onclick="pickStaffCode('ADM-05')">🏢 الإدارة (ADM-05)</button>
+      </div>
+
+      <button class="btn-gold" style="width:100%;" onclick="runStaffCheck()">🔍 فتح وثائق المصلحة المختصة فقط</button>
+    </div>
+
+    <!-- نتيجة الموظف -->
+    <div id="staffOutputArea"></div>
+
+    <!-- سجل عمليات الموظف -->
+    <div class="panel">
+      <div class="panel-title"><span>📋 سجل معاملات الموظف الحالية</span></div>
+      <div id="staffActivityList" class="sub-text">لم يتم تنفيذ أي عملية فحص في هذه الجلسة بعد.</div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 3. واجهة الشركات التجارية — الربحية 100% + واجهة التقرير  -->
+  <!-- ========================================================= -->
+  <div id="corpView" class="hidden">
+    <div class="top-bar" style="border-color: rgba(124, 58, 237, 0.55);">
+      <div>
+        <div class="brand">💼 بوابة الشركات التجارية (B2B)</div>
+        <div class="sub-text">منصة التحقق التجاري الربحية • باقات، رصيد، وتقارير رسمية للشركة</div>
+      </div>
+      <button class="btn-red" onclick="goHome()">خروج</button>
+    </div>
+
+    <!-- مؤشرات الربح والباقة -->
+    <div class="panel" style="border-color: rgba(124, 58, 237, 0.5);">
+      <div class="panel-title">
+        <span>💎 شركة الأوراس للخدمات والتمويل</span>
+        <span class="pill pill-purple">اشتراك مؤسساتي نشط</span>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="stat-card">
+          <div class="sub-text">الرصيد المتبقي</div>
+          <div id="statCredits" class="stat-val">40 تحقق</div>
+        </div>
+        <div class="stat-card">
+          <div class="sub-text">عمليات التحقق المنفذة</div>
+          <div id="statCount" class="stat-val">0 عملية</div>
+        </div>
+        <div class="stat-card">
+          <div class="sub-text">قيمة الاستهلاك (150 دج/عملية)</div>
+          <div id="statRevenue" class="stat-val">0 دج</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn-purple" style="flex:1;" onclick="topUpCorpPlan()">💳 شحن باقة (+25 تحقق)</button>
+        <button class="btn-gold" style="flex:1;" onclick="openCompanyReportModal()">📊 إصدار تقرير الشركة الكامل</button>
+      </div>
+    </div>
+
+    <!-- تنفيذ تحقق تجاري -->
+    <div class="panel">
+      <div class="panel-title"><span>⚡ إجراء عملية تحقق تجارية مدفوعة</span></div>
+      <input type="text" id="corpCardNo" value="G-74129" placeholder="رقم بطاقة المتعامل / المترشح (G-74129)" />
+      <select id="corpServiceType">
+        <option value="hire">توظيف وتعاقد مهني — فحص الشهادات والكفاءات (150 دج)</option>
+        <option value="loan">تمويل وبيع بالتقسيط — فحص الهوية والإقامة (150 دج)</option>
+        <option value="fast">تسجيل واشتراك سريع — تأكيد الهوية الموثقة (150 دج)</option>
+      </select>
+      <button class="btn-purple" style="width:100%;" onclick="runCorpCheck()">✅ تأكيد الموافقة وإتمام التحقق (خصم 1 رصيد)</button>
+    </div>
+
+    <div id="corpOutputArea"></div>
+  </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- نافذة الوثيقة الإدارية الرسمية / تقرير الشركة (للطباعة)   -->
+<!-- ========================================================= -->
+<div id="modalBackdrop" class="modal-bg hidden">
+  <div id="printTarget" class="modal-card">
+    <div id="modalBodyContent"></div>
+    <div class="row no-print" style="margin-top:16px; justify-content:flex-end;">
+      <button class="btn-ghost" style="color:#0f172a; border-color:#cbd5e1;" onclick="closeDocModal()">إغلاق</button>
+      <button class="btn-blue" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let cardFrozen = false;
+  let corpCredits = 40;
+  let corpUsedCount = 0;
+  const unitPrice = 150;
+
+  const citizenDocs = [
+    {
+      id: "DZ-UNI-2021-074",
+      title: "شهادة البكالوريا — شعبة لغات أجنبية (إسبانية)",
+      cat: "جامعية",
+      issuer: "الديوان الوطني للامتحانات والمسابقات",
+      refDate: "2021",
+      status: "موثّقة وسارية"
+    },
+    {
+      id: "DZ-UNI-2026-519",
+      title: "شهادة التسجيل الجامعي — ماستر 2 قانون أعمال",
+      cat: "جامعية",
+      issuer: "جامعة باتنة 1",
+      refDate: "2026",
+      status: "موثّقة وسارية"
+    },
+    {
+      id: "DZ-CIV-88210",
+      title: "شهادة الميلاد الرقمية وبطاقة الإقامة الموحدة",
+      cat: "شخصية",
+      issuer: "بلدية باتنة — الحالة المدنية",
+      refDate: "2026",
+      status: "موثّقة وسارية"
+    },
+    {
+      id: "DZ-ADM-44092",
+      title: "شهادة تقني سامي في الألياف البصرية والاتصالات",
+      cat: "إدارية",
+      issuer: "مؤسسة التكوين المهني — باتنة",
+      refDate: "2025",
+      status: "موثّقة وسارية"
+    }
+  ];
+
+  const systemLogs = [
+    { who: "النظام الموحد", detail: "تفعيل البطاقة الذكية G-74129 بواجهتين", time: "اليوم • 08:30" }
+  ];
+
+  const staffLogs = [];
+  const corpTransactions = [];
+
+  function currentTime() {
+    return new Date().toLocaleTimeString("ar-DZ", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function pushSystemLog(who, detail) {
+    systemLogs.unshift({ who, detail, time: "اليوم • " + currentTime() });
+    renderHistory();
+  }
+
+  function showView(viewId) {
+    ["loginView", "citizenView", "staffView", "corpView"].forEach(id => {
+      document.getElementById(id).classList.add("hidden");
+    });
+    document.getElementById(viewId).classList.remove("hidden");
+    syncStaffCardBadge();
+  }
+
+  function goHome() {
+    showView("loginView");
+  }
+
+  function enterCitizen() {
+    if (document.getElementById("pinCitizen").value.trim() !== "1234") {
+      alert("الرمز السري للمواطن هو 1234");
+      return;
+    }
+    showView("citizenView");
+    renderDocs();
+    renderHistory();
+  }
+
+  function enterStaff() {
+    if (document.getElementById("pinStaff").value.trim() !== "0000") {
+      alert("الرمز السري للموظف هو 0000");
+      return;
+    }
+    showView("staffView");
+  }
+
+  function enterCorp() {
+    if (document.getElementById("pinCorp").value.trim() !== "8888") {
+      alert("رمز الدخول لبوابة الشركات هو 8888");
+      return;
+    }
+    showView("corpView");
+    refreshCorpStats();
+  }
+
+  // البطاقة بواجهتين والتجميد
+  function flipSmartCard() {
+    document.getElementById("cardFrontSide").classList.toggle("hidden");
+    document.getElementById("cardBackSide").classList.toggle("hidden");
+  }
+
+  function syncStaffCardBadge() {
+    const pill = document.getElementById("staffCardStatusPill");
+    if (!pill) return;
+    if (cardFrozen) {
+      pill.className = "pill pill-red";
+      pill.textContent = "حالة البطاقة: مجمّدة ⛔";
+    } else {
+      pill.className = "pill pill-green";
+      pill.textContent = "حالة البطاقة: سارية ●";
+    }
+  }
+
+  function toggleFreeze() {
+    cardFrozen = !cardFrozen;
+    const cardEl = document.getElementById("citizenCard");
+    const badgeEl = document.getElementById("cardStatePill");
+    const btnEl = document.getElementById("freezeBtn");
+
+    if (cardFrozen) {
+      cardEl.classList.add("frozen");
+      badgeEl.className = "pill pill-red";
+      badgeEl.textContent = "⛔ مجمّدة أمنياً";
+      btnEl.textContent = "🔓 إلغاء التجميد وتفعيل البطاقة";
+      pushSystemLog("المواطن (دهانة أسامة)", "تجميد البطاقة الموحدة G-74129");
+    } else {
+      cardEl.classList.remove("frozen");
+      badgeEl.className = "pill pill-green";
+      badgeEl.textContent = "● سارية المفعول";
+      btnEl.textContent = "❄️ تجميد البطاقة مؤقتاً";
+      pushSystemLog("المواطن (دهانة أسامة)", "إعادة تفعيل البطاقة الموحدة G-74129");
+    }
+    syncStaffCardBadge();
+  }
+
+  function createTempShare() {
+    if (cardFrozen) {
+      alert("البطاقة مجمّدة حالياً؛ أعد تفعيلها أولاً.");
+      return;
+    }
+    const token = "SH-G74129-" + Math.floor(1000 + Math.random() * 9000);
+    const box = document.getElementById("tempShareBox");
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <div class="doc-sheet-country">مشاركة مؤقتة لمرة واحدة (عرض فقط)</div>
+      <div class="doc-sheet-title" style="font-family:monospace;">${token}</div>
+      <div class="sub-text" style="color:#334155; margin-top:4px;">ينتهي هذا الرمز تلقائياً بعد أول اطلاع دون إتاحة باقي الوثائق.</div>
+    `;
+    pushSystemLog("المواطن (دهانة أسامة)", "إنشاء رمز مشاركة مؤقت لمرة واحدة: " + token);
+  }
+
+  // الوثائق الإدارية
+  function openCitizenTab(tabId, btn) {
+    ["tabDocs", "tabAdd", "tabGov", "tabHistory"].forEach(id => {
+      document.getElementById(id).classList.add("hidden");
+    });
+    document.getElementById(tabId).classList.remove("hidden");
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  function docSheetMarkup(doc, viewerLabel, actionBtnHtml) {
+    return `
+      <div class="doc-sheet">
+        <div class="doc-sheet-top">
+          <div>
+            <div class="doc-sheet-country">الجمهورية الجزائرية • وثيقة إدارية رقمية موثّقة</div>
+            <div class="doc-sheet-title">${doc.title}</div>
+          </div>
+          <span class="pill pill-green">${doc.status}</span>
+        </div>
+        <div class="doc-sheet-grid">
+          <div><strong>صاحب الملف:</strong> دهانة أسامة</div>
+          <div><strong>المعرّف الموحد:</strong> G-74129</div>
+          <div><strong>الجهة المصدرة:</strong> ${doc.issuer}</div>
+          <div><strong>المرجع:</strong> ${doc.id} (${doc.refDate})</div>
+        </div>
+        <div class="doc-sheet-footer">
+          <span>جهة الاطلاع: ${viewerLabel}</span>
+          <div>${actionBtnHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderDocs() {
+    const cat = document.getElementById("docCategoryFilter").value;
+    const list = cat === "الكل" ? citizenDocs : citizenDocs.filter(d => d.cat === cat);
+    const container = document.getElementById("citizenDocsContainer");
+
+    container.innerHTML = list.map(d => docSheetMarkup(
+      d,
+      "المواطن (ملف شخصي)",
+      `<button class="btn-blue" style="padding:6px 11px; font-size:0.78rem;" onclick="previewOfficialDoc('${d.id}', 'المواطن — نسخة رسمية')">معاينة وطباعة</button>`
+    )).join("");
+  }
+
+  function addCitizenDoc() {
+    const title = document.getElementById("inpDocTitle").value.trim();
+    const cat = document.getElementById("inpDocCat").value;
+    const issuer = document.getElementById("inpDocIssuer").value.trim() || "مصلحة إدارية معتمدة";
+
+    if (!title) {
+      alert("يرجى كتابة اسم الوثيقة أولاً.");
+      return;
+    }
+
+    const newDoc = {
+      id: "DZ-NEW-" + (citizenDocs.length + 10),
+      title,
+      cat,
+      issuer,
+      refDate: "2026",
+      status: "موثّقة وسارية"
+    };
+    citizenDocs.unshift(newDoc);
+    document.getElementById("inpDocTitle").value = "";
+    document.getElementById("inpDocIssuer").value = "";
+    pushSystemLog("المواطن (دهانة أسامة)", "إضافة وثيقة: " + title);
+    alert("تمت إضافة الوثيقة الإدارية إلى بطاقتك الموحدة.");
+    renderDocs();
+  }
+
+  function renderHistory() {
+    const box = document.getElementById("citizenHistoryList");
+    if (!box) return;
+    box.innerHTML = systemLogs.map(item => `
+      <div class="log-row">
+        <div><strong>${item.who}:</strong> ${item.detail}</div>
+        <span class="sub-text" style="white-space:nowrap;">${item.time}</span>
+      </div>
+    `).join("");
+  }
+
+  // واجهة الموظف
+  function pickStaffCode(code) {
+    document.getElementById("staffCodeInput").value = code;
+  }
+
+  function runStaffCheck() {
+    const cardNo = document.getElementById("staffCardNo").value.trim().toUpperCase();
+    const code = document.getElementById("staffCodeInput").value.trim().toUpperCase();
+    const out = document.getElementById("staffOutputArea");
+
+    if (cardNo !== "G-74129") {
+      out.innerHTML = `<div class="panel" style="border-color:var(--red); color:#fca5a5;">❌ معرّف البطاقة غير صحيح. المستعمل للتجربة: G-74129</div>`;
+      return;
+    }
+
+    if (cardFrozen) {
+      out.innerHTML = `<div class="panel" style="border-color:var(--red); color:#fca5a5;">⛔ البطاقة مجمّدة حالياً من طرف المواطن. يُمنع عرض أي وثيقة إدارية.</div>`;
+      pushSystemLog("موظف (" + code + ")", "محاولة فحص مرفوضة بسبب تجميد البطاقة");
+      return;
+    }
+
+    const deptMap = {
+      "UNIV-05": { label: "المصلحة الجامعية", category: "جامعية" },
+      "CIV-05": { label: "مصلحة الحالة المدنية والبلدية", category: "شخصية" },
+      "ADM-05": { label: "المصلحة الإدارية والمهنية", category: "إدارية" }
+    };
+
+    const dept = deptMap[code];
+    if (!dept) {
+      out.innerHTML = `<div class="panel" style="border-color:var(--red); color:#fca5a5;">❌ كود الجهة غير معروف. استعمل UNIV-05 أو CIV-05 أو ADM-05.</div>`;
+      return;
+    }
+
+    const matchedDocs = citizenDocs.filter(d => d.cat === dept.category);
+    const entry = { dept: dept.label, code, docCount: matchedDocs.length, time: currentTime() };
+    staffLogs.unshift(entry);
+    pushSystemLog("الموظف (" + dept.label + " • " + code + ")", "اطلاع على وثائق " + dept.category);
+
+    document.getElementById("staffActivityList").innerHTML = staffLogs.map(s => `
+      <div class="log-row">
+        <div><strong>${s.dept}</strong> (كود: <code>${s.code}</code>) — تم عرض ${s.docCount} وثيقة مختصة</div>
+        <span class="sub-text">${s.time}</span>
+      </div>
+    `).join("");
+
+    out.innerHTML = `
+      <div class="panel" style="border-color: rgba(16, 185, 129, 0.5);">
+        <div class="panel-title">
+          <span>✅ المصلحة المؤكدة: ${dept.label} (${code})</span>
+          <span class="pill pill-green">صلاحية محدودة: ${dept.category}</span>
+        </div>
+        <p class="sub-text" style="margin-bottom:12px;">يتم إظهار وثائق هذه المصلحة فقط كوثائق إدارية رسمية مع إخفاء بقية ملف المواطن.</p>
+        ${matchedDocs.map(d => docSheetMarkup(
+          d,
+          `${dept.label} [${code}]`,
+          `<button class="btn-green" style="padding:6px 11px; font-size:0.78rem;" onclick="previewOfficialDoc('${d.id}', '${dept.label} — نسخة أرشيف')">🖨️ طباعة نسخة للأرشيف</button>`
+        )).join("")}
+      </div>
+    `;
+  }
+
+  // واجهة الشركات التجارية والتقرير
+  function refreshCorpStats() {
+    document.getElementById("statCredits").textContent = corpCredits + " تحقق";
+    document.getElementById("statCount").textContent = corpUsedCount + " عملية";
+    document.getElementById("statRevenue").textContent = (corpUsedCount * unitPrice).toLocaleString("ar-DZ") + " دج";
+  }
+
+  function topUpCorpPlan() {
+    corpCredits += 25;
+    refreshCorpStats();
+    alert("تم شحن باقة الشركة بـ 25 عملية تحقق إضافية.");
+  }
+
+  function runCorpCheck() {
+    const cardNo = document.getElementById("corpCardNo").value.trim().toUpperCase();
+    const type = document.getElementById("corpServiceType").value;
+    const out = document.getElementById("corpOutputArea");
+
+    if (cardNo !== "G-74129") {
+      out.innerHTML = `<div class="panel" style="border-color:var(--red); color:#fca5a5;">❌ رقم البطاقة غير مطابق (استعمل G-74129).</div>`;
+      return;
+    }
+
+    if (cardFrozen) {
+      out.innerHTML = `<div class="panel" style="border-color:var(--red); color:#fca5a5;">⛔ البطاقة مجمّدة من طرف صاحبها؛ لا يمكن إتمام التحقق التجاري.</div>`;
+      return;
+    }
+
+    if (corpCredits <= 0) {
+      out.innerHTML = `<div class="panel" style="border-color:var(--gold); color:#fcd34d;">⚠️ رصيد الشركة نفد. اضغط على "شحن باقة" للمتابعة.</div>`;
+      return;
+    }
+
+    corpCredits -= 1;
+    corpUsedCount += 1;
+    refreshCorpStats();
+
+    let serviceLabel = "";
+    let selectedDocs = [];
+    if (type === "hire") {
+      serviceLabel = "تحقق توظيف وتعاقد مهني";
+      selectedDocs = citizenDocs.filter(d => d.cat === "جامعية" || d.cat === "إدارية");
+    } else if (type === "loan") {
+      serviceLabel = "تحقق تمويل وبيع بالتقسيط";
+      selectedDocs = citizenDocs.filter(d => d.cat === "شخصية");
+    } else {
+      serviceLabel = "تسجيل واشتراك سريع";
+      selectedDocs = citizenDocs.filter(d => d.cat === "شخصية");
+    }
+
+    corpTransactions.unshift({
+      service: serviceLabel,
+      card: cardNo,
+      amount: unitPrice,
+      time: currentTime()
+    });
+    pushSystemLog("شركة الأوراس (B2B)", serviceLabel + " بموافقة المواطن");
+
+    out.innerHTML = `
+      <div class="panel" style="border-color: rgba(124, 58, 237, 0.55);">
+        <div class="panel-title">
+          <span>✅ تم التحقق التجاري: ${serviceLabel}</span>
+          <span class="pill pill-purple">خصم 150 دج</span>
+        </div>
+        ${selectedDocs.map(d => docSheetMarkup(
+          d,
+          "شركة الأوراس للخدمات (تحقق تجاري مصادق عليه)",
+          `<button class="btn-purple" style="padding:6px 11px; font-size:0.78rem;" onclick="previewOfficialDoc('${d.id}', 'شركة الأوراس للخدمات — ملف تحقق')">معاينة الوثيقة</button>`
+        )).join("")}
+      </div>
+    `;
+  }
+
+  function openCompanyReportModal() {
+    const totalSpent = corpUsedCount * unitPrice;
+    const rowsHtml = corpTransactions.length
+      ? corpTransactions.map((t, idx) => `
+          <tr>
+            <td style="padding:7px; border-bottom:1px solid #e2e8f0;">${idx + 1}</td>
+            <td style="padding:7px; border-bottom:1px solid #e2e8f0;">${t.service}</td>
+            <td style="padding:7px; border-bottom:1px solid #e2e8f0;">${t.card}</td>
+            <td style="padding:7px; border-bottom:1px solid #e2e8f0;">${t.time}</td>
+            <td style="padding:7px; border-bottom:1px solid #e2e8f0; font-weight:700;">${t.amount} دج</td>
+          </tr>
+        `).join("")
+      : `<tr><td colspan="5" style="padding:12px; text-align:center; color:#64748b;">لا توجد عمليات تحقق مسجلة بعد في تقرير الشركة.</td></tr>`;
+
+    document.getElementById("modalBodyContent").innerHTML = `
+      <div style="border-bottom:2px solid #4c1d95; padding-bottom:10px; margin-bottom:14px;">
+        <div style="font-size:0.75rem; color:#5b21b6; font-weight:800;">منظومة دفتري الرقمي • تقرير نشاط وفوترة الشركات (B2B)</div>
+        <h2 style="font-size:1.2rem; color:#0f172a; margin-top:2px;">تقرير رسمي: شركة الأوراس للخدمات والتمويل</h2>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; font-size:0.84rem;">
+        <div style="background:#f1f5f9; padding:10px; border-radius:10px;">
+          <div style="color:#475569;">إجمالي العمليات</div>
+          <div style="font-size:1.05rem; font-weight:900;">${corpUsedCount}</div>
+        </div>
+        <div style="background:#f1f5f9; padding:10px; border-radius:10px;">
+          <div style="color:#475569;">إجمالي الفوترة</div>
+          <div style="font-size:1.05rem; font-weight:900;">${totalSpent.toLocaleString("ar-DZ")} دج</div>
+        </div>
+        <div style="background:#f1f5f9; padding:10px; border-radius:10px;">
+          <div style="color:#475569;">الرصيد المتبقي</div>
+          <div style="font-size:1.05rem; font-weight:900;">${corpCredits} تحقق</div>
+        </div>
+      </div>
+
+      <table style="width:100%; border-collapse:collapse; font-size:0.82rem; text-align:right;">
+        <thead>
+          <tr style="background:#ede9fe; color:#4c1d95;">
+            <th style="padding:7px;">#</th>
+            <th style="padding:7px;">نوع التحقق</th>
+            <th style="padding:7px;">البطاقة</th>
+            <th style="padding:7px;">الوقت</th>
+            <th style="padding:7px;">القيمة</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    `;
+
+    document.getElementById("modalBackdrop").classList.remove("hidden");
+  }
+
+  function previewOfficialDoc(docId, sourceText) {
+    const doc = citizenDocs.find(d => d.id === docId);
+    if (!doc) return;
+
+    document.getElementById("modalBodyContent").innerHTML = `
+      <div style="border-bottom:2px solid #1e3a8a; padding-bottom:10px; margin-bottom:14px;">
+        <div style="font-size:0.75rem; color:#1e3a8a; font-weight:800;">الجمهورية الجزائرية • مستخرج إداري رسمي من دفتري الرقمي</div>
+        <h2 style="font-size:1.15rem; color:#0f172a; margin-top:3px;">${doc.title}</h2>
+      </div>
+      <div style="font-size:0.9rem; line-height:1.9; color:#1e293b;">
+        <div><strong>الاسم واللقب:</strong> دهانة أسامة</div>
+        <div><strong>رقم البطاقة الذكية الموحدة:</strong> G-74129</div>
+        <div><strong>الجهة المصدرة:</strong> ${doc.issuer}</div>
+        <div><strong>المرجع الرقمي:</strong> ${doc.id} (${doc.refDate})</div>
+        <div><strong>جهة الإصدار / المعاينة:</strong> ${sourceText}</div>
+        <div><strong>التوقيت:</strong> ${currentTime()} • 2026</div>
+      </div>
+      <div style="margin-top:14px; border:2px dashed #1d4ed8; color:#1d4ed8; padding:8px; border-radius:8px; text-align:center; font-size:0.8rem; font-weight:800;">
+        مصادق رقمياً عبر منظومة دفتري الرقمي — نسخة صالحة للاستعمال والطباعة
+      </div>
+    `;
+
+    document.getElementById("modalBackdrop").classList.remove("hidden");
+  }
+
+  function closeDocModal() {
+    document.getElementById("modalBackdrop").classList.add("hidden");
+  }
 </script>
 </body>
 </html>
